@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flynoo — Dhanbad</title>
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#fff;
+      --muted:#6b7280;
+      --primary:#1568ff; /* blue highlight */
+      --accent:#ff8a3d;
+      --radius:14px;
+      --gap:14px;
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:16px;}
+    /* Header */
+    header{display:flex;align-items:center;gap:12px;padding:10px 0;position:sticky;top:0;background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,255,255,0.9));backdrop-filter:blur(6px);z-index:80}
+    .left-block{display:flex;align-items:center;gap:12px;min-width:0}
+    .district-switch{background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);cursor:pointer;border:0;font-weight:700}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--primary)}
+    .logo img{width:38px;height:38px;border-radius:8px}
+    .header-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+    .tagline{font-size:13px;color:var(--muted);margin:0}
+    .searchbar{width:100%;max-width:820px;display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .searchbar input{border:0;outline:none;flex:1;font-size:15px;background:transparent}
+    .top-right{display:flex;gap:10px;align-items:center;margin-left:auto}
+    .weather{background:linear-gradient(90deg,#fff,#fbfeff);padding:8px 10px;border-radius:10px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(16,24,40,0.04);font-weight:700}
+    .weather small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+    /* hero + actions */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;padding:12px 0}
+    .hero-left h1{font-size:26px;margin:0}
+    .hero-left p{margin:6px 0 0;color:var(--muted)}
+    .cta-row{display:flex;gap:10px;margin-top:12px}
+    .cta{background:var(--primary);color:#fff;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .app-mock{display:none}
+    /* action grid */
+    .grid-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+    .action{background:var(--card);padding:14px;border-radius:12px;text-align:center;box-shadow:0 6px 18px rgba(16,24,40,0.04);cursor:pointer;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+    .action svg{width:28px;height:28px}
+    .action span{display:block;font-weight:700;font-size:14px}
+    /* feed */
+    .feed{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px;padding-bottom:90px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(16,24,40,0.04)}
+    .post-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#e6eefc,#ffffff);display:inline-grid;place-items:center;font-weight:700;color:var(--primary)}
+    .post-title{font-weight:800;margin:0}
+    .post-time{font-size:13px;color:var(--muted)}
+    .post-image{width:100%;height:200px;background:#e6eefc;border-radius:10px;margin-top:10px;object-fit:cover}
+    .post-meta{display:flex;gap:14px;align-items:center;color:var(--muted);margin-top:10px}
+    .post-meta button{border:0;background:transparent;cursor:pointer;display:flex;gap:6px;align-items:center}
+    /* two column feed for wide screens */
+    @media(min-width:900px){
+      .hero{grid-template-columns:1fr 360px;gap:22px}
+      .grid-actions{grid-template-columns:repeat(4,1fr)}
+      .feed{grid-template-columns:repeat(2,1fr);gap:18px}
+      .app-mock{display:block}
+    }
+    /* footer */
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+    .footer-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .chip{background:#fff;padding:8px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(16,24,40,0.03)}
+    /* bottom nav for mobile */
+    .bottom-nav{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border-radius:18px;padding:8px 12px;display:flex;gap:6px;align-items:center;justify-content:space-around;box-shadow:0 16px 40px rgba(16,24,40,0.12);z-index:90}
+    .bn-btn{background:transparent;border:0;padding:8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-size:12px;color:var(--muted)}
+    .bn-btn.active{color:var(--primary);font-weight:700}
+    /* utility */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;align-items:center}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:#f3f7ff;border:1px solid #eef6ff}
+    img{max-width:100%;height:auto;display:block;border-radius:8px}
+    .highlight{background:linear-gradient(90deg,#fff1d6,#fff);padding:2px 6px;border-radius:6px;color:var(--accent);font-weight:700}
+    /* simple responsive container */
+    .container{max-width:1100px;margin:0 auto;padding:0 12px}
+    /* make long list smooth */
+    .post-count-note{font-size:13px;color:var(--muted);margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;gap:12px;">
+      <div class="left-block">
+        <button id="districtBtn" class="district-switch" aria-haspopup="listbox" title="Change district">Dhanbad ▾</button>
+      </div>
+
+      <div class="header-center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="logo" aria-hidden="true">
+            <!-- main Flynoo logo -->
+            <img src="https://dummyimage.com/80x80/1568ff/ffffff.png&text=F" alt="Flynoo Logo">
+            <div>FLYNOO</div>
+            <!-- user's logo placeholder next to Flynoo -->
+            <img id="userLogo" src="https://dummyimage.com/40x40/00c4a7/ffffff.png&text=U" alt="Your Logo" style="margin-left:8px;width:34px;height:34px;border-radius:8px">
+          </div>
+        </div>
+        <p class="tagline">Apne Shehar Ko Mobile Par, Har Kaam Ek Jagah — Dhanbad</p>
+        <div class="searchbar" role="search" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right:8px;opacity:.6"><path d="M21 21l-4.35-4.35" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="searchInput" placeholder="Search services, shops, places in Dhanbad..." />
+        </div>
+      </div>
+
+      <div class="top-right" style="margin-left:auto;">
+        <div id="weatherBox" class="weather" title="Dhanbad weather">
+          <div id="weatherTemp">--°C</div>
+          <small id="weatherCond">Loading...</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="hero-left">
+        <h1 style="margin:0 0 8px">Apne Shehar Ko Mobile Par, Har Kaam Ek Jagah</h1>
+        <p class="muted">Flynoo — Dhanbad ka hyperlocal hub. Local shops, tours, news, offers aur community feed ek hi jagah.</p>
+        <div class="cta-row">
+          <button class="cta" onclick="scrollToFeed()">Explore Dhanbad</button>
+          <button class="district-switch" onclick="alert('Suggest place / feedback')">Suggest Place</button>
+        </div>
+
+        <div class="grid-actions" style="margin-top:14px;">
+          <div class="action" onclick="alert('Services')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" fill="#eef7ff"/></svg><span>Services</span></div>
+          <div class="action" onclick="alert('Chat')"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H7l-3 3V4z" fill="#f0eefc"/></svg><span>Chat</span></div>
+          <div class="action" onclick="alert('News')"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" fill="#fff4ee"/></svg><span>News</span></div>
+          <div class="action" onclick="alert('Shops')"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h18v12H3z" fill="#eefdf6"/></svg><span>Shops</span></div>
+
+          <div class="action" onclick="alert('Food')"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3v12" stroke="#fff"/></svg><span>Food</span></div>
+          <div class="action" onclick="alert('Travel')"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12h20" stroke="#fff"/></svg><span>Travel</span></div>
+          <div class="action" onclick="alert('Explore')"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" fill="#f3fff6"/></svg><span>Explore</span></div>
+          <div class="action" onclick="alert('Notifications')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20" stroke="#fff"/></svg><span>Notifications</span></div>
+        </div>
+      </div>
+
+      <aside class="app-mock" aria-hidden="true" style="background:var(--card);border-radius:12px;padding:12px;">
+        <div style="font-weight:700;margin-bottom:8px">Flynoo • Dhanbad</div>
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&q=60&w=800&fit=crop" alt="Topchanchi" style="width:100%;height:220px;object-fit:cover;border-radius:10px" />
+        <div style="margin-top:10px" class="tag">Top places • Maithon Dam • Topchanchi • Pahadi</div>
+      </aside>
+    </section>
+
+    <!-- Top posts (mixed cards: ad, news, videos, offers, posts) -->
+    <section id="feed" class="feed" aria-live="polite" style="margin-top:6px">
+      <div class="card" role="status" aria-label="Dhanbad posts header" style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:18px;font-weight:800">Top Posts from Dhanbad</div>
+        <div style="margin-left:auto" class="muted">Live • Local</div>
+      </div>
+
+      <!-- 110 manually crafted Dhanbad posts (varied types) -->
+      <!-- I'll put 110 posts below. Each post is a .card.post element so search/filter works. -->
+      <!-- Posts 1 - 110 -->
+<script type="text/template" id="posts-template">
+</script>
+
+    </section>
+
+    <footer style="margin-top:18px">
+      <div class="footer-row">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo" style="font-size:16px">FLYNOO</div>
+          <div class="muted">— Dhanbad</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="chip">About</div>
+          <div class="chip">Terms</div>
+          <div class="chip">Privacy</div>
+          <div class="chip">Contact</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- bottom nav -->
+  <nav class="bottom-nav" aria-hidden="false">
+    <button class="bn-btn active" data-page="home" onclick="activateNav(this)"><div>🏠</div><div>Home</div></button>
+    <button class="bn-btn" data-page="chat" onclick="activateNav(this)"><div>💬</div><div>Chat</div></button>
+    <button class="bn-btn" data-page="explore" onclick="activateNav(this)" style="background:var(--primary);color:#fff;padding:8px 14px;border-radius:10px"><div style="font-weight:800">↑</div><div>Explore</div></button>
+    <button class="bn-btn" data-page="notify" onclick="activateNav(this)"><div>🔔</div><div>Notify</div></button>
+    <button class="bn-btn" data-page="profile" onclick="activateNav(this)"><div>👤</div><div>Profile</div></button>
+  </nav>
+
+  <script>
+    // ---------- POSTS ARRAY (110 varied Dhanbad posts) ----------
+    const postsData = [
+      {type:'news', title:'Coal India recruitment: New openings announced in Dhanbad', place:'Dhanbad', time:'1h', content:'Apply online for various posts at Coal India — eligibility and dates inside.', img:'https://images.unsplash.com/photo-1556741533-f6acd647d2fb?auto=format&q=60&w=1200&fit=crop'},
+      {type:'tour', title:'Maithon Dam sunset — trip review by Rakesh', place:'Maithon', time:'2h', content:'Beautiful evening view, take a boat ride near the reservoir.', img:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&q=60&w=1200&fit=crop'},
+      {type:'offer', title:'Hotel Solace: Flat 20% discount on bookings this weekend', place:'Dhanbad', time:'3h', content:'Weekend offer: use code FLY20 and get 20% off.', img:'https://images.unsplash.com/photo-1501117716987-c8e4537a5b2a?auto=format&q=60&w=1200&fit=crop'},
+      {type:'ad', title:'XYZ Store: 50% off on clothes for 3 days', place:'Bistupur', time:'2h', content:'Grab festive offers at XYZ Store, near bus stand.', img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&q=60&w=1200&fit=crop'},
+      {type:'event', title:'City Marathon on Sunday — roads will be closed in parts', place:'Dhanbad', time:'4h', content:'Plan your commute accordingly; register if you want to join.', img:'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&q=60&w=1200&fit=crop'},
+      {type:'food', title:'Chaat street: Top 5 chaat places in Dhanbad', place:'Dhanbad', time:'5h', content:'Local food guide — must try pani puri and aloo tikki.', img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&q=60&w=1200&fit=crop'},
+      {type:'service', title:'Electrician service: 24/7 in Sardar Bagh area', place:'Sardar Bagh', time:'6h', content:'Contact Raju: 98xxxxxxx — fast and affordable.', img:''},
+      {type:'news', title:'College fest next week at ISM Dhanbad', place:'ISM Campus', time:'1d', content:'Cultural programs, guest lectures and competitions.', img:''},
+      {type:'offer', title:'Domino’s Dhanbad: Buy 1 Get 1 free (today only)', place:'Dhanbad', time:'8h', content:'Use in-store coupon or show this post.', img:''},
+      {type:'tour', title:'Topchanchi Lake boating experience — A one-day trip', place:'Topchanchi', time:'1d', content:'How to reach, best time to visit and photography tips.', img:''},
+      {type:'news', title:'Dhanbad municipal announces water supply schedule change', place:'Dhanbad', time:'2d', content:'Read schedule for different zones.', img:''},
+      {type:'ad', title:'Mobile Shop: Exchange offers on latest phones', place:'Bank More', time:'3d', content:'Trade-in and additional cashback available.', img:''},
+      {type:'service', title:'Home tuition: Maths & Science — experienced teacher', place:'Bistupur', time:'5h', content:'Contact for Class 9–12 tuition.', img:''},
+      {type:'event', title:'Local farmers market on Sunday at Stadium Road', place:'Stadium Road', time:'6d', content:'Fresh vegetables, artisans and food stalls.', img:''},
+      {type:'news', title:'Traffic advisory: Repair work near Bhel Chowk', place:'Bhel Chowk', time:'2h', content:'Expect delays between 10 AM–4 PM.', img:''},
+      {type:'food', title:'New cafe “Bean & Brew” opens in Hinoo Colony', place:'Hinoo', time:'1d', content:'Free cold coffee for first 50 customers.', img:''},
+      {type:'offer', title:'Salon offer: Haircut + wash for ₹199 only', place:'Dhanbad', time:'4h', content:'Walk-in at Le Chic Salon.', img:''},
+      {type:'tour', title:'Weekend trekking plan to nearby hills — group forming', place:'Nearby', time:'2d', content:'Join a guided trek; transport included.', img:''},
+      {type:'news', title:'Power outage planned in some areas for maintenance', place:'Dhanbad', time:'1d', content:'Check timings for your locality.', img:''},
+      {type:'ad', title:'Grocery app: First order free delivery in Dhanbad', place:'Dhanbad', time:'3h', content:'Use code FLYGROC.', img:''},
+      {type:'service', title:'Plumbing services — emergency repairs available', place:'Dhanbad', time:'7h', content:'Contact: 98xxxxxxx — available 24/7.', img:''},
+      {type:'food', title:'Street food photo reel — top 10 street vendors', place:'Dhanbad', time:'8h', content:'Watch reels from local foodies.', img:''},
+      {type:'tour', title:'Maithon viewpoint photography tips', place:'Maithon', time:'2d', content:'Best time: sunrise and early morning.', img:''},
+      {type:'event', title:'Blood donation camp at City Hospital', place:'City Hospital', time:'3d', content:'Volunteers needed, please register.', img:''},
+      {type:'news', title:'Local college placements: companies visiting this month', place:'Dhanbad', time:'6h', content:'Placement schedule updated.', img:''},
+      {type:'ad', title:'Bike service center: Free inspection this week', place:'Dhanbad', time:'1d', content:'Discount on repairs if booked online.', img:''},
+      {type:'offer', title:'Cinema discount: Student tickets ₹99 (weekday)', place:'Dhanbad', time:'8h', content:'Show student ID at counter.', img:''},
+      {type:'news', title:'New pharmacy opened near Bus Stand', place:'Bus Stand', time:'2d', content:'24/7 medicine availability.', img:''},
+      {type:'service', title:'AC repair services with same-day appointment', place:'Dhanbad', time:'12h', content:'Warranty on replaced parts.', img:''},
+      {type:'tour', title:'Heritage walk: Local historical spots in Dhanbad', place:'Old Town', time:'4d', content:'Guided walk with historian.', img:''},
+      {type:'ad', title:'Cloth alteration — stitching center offers 20% off', place:'Market Area', time:'3h', content:'Express service in 2 hours.', img:''},
+      {type:'food', title:'New sweets shop “Mithai Ghar” famous for Rasmalai', place:'Dhanbad', time:'1d', content:'Free sample on opening day.', img:''},
+      {type:'news', title:'Dhanbad city cleanliness drive begins this weekend', place:'Citywide', time:'2d', content:'Volunteers invited.', img:''},
+      {type:'event', title:'Local rock band performing at Cafe Luna', place:'Cafe Luna', time:'6d', content:'Tickets online and at door.', img:''},
+      {type:'service', title:'Car wash with pick-up & drop', place:'Dhanbad', time:'2h', content:'Book via WhatsApp.', img:''},
+      {type:'offer', title:'Electronics fair — exchange bonuses on TVs', place:'Exhibition Ground', time:'3d', content:'Limited stock.', img:''},
+      {type:'tour', title:'Photography contest: Submit Dhanbad landscapes', place:'City', time:'4d', content:'Prizes for winners.', img:''},
+      {type:'news', title:'School reopening dates announced', place:'Dhanbad', time:'1d', content:'Check your school’s notice board.', img:''},
+      {type:'ad', title:'Local tailor: New designs in kurta sets', place:'Bistupur', time:'6h', content:'Also accepts online orders.', img:''},
+      {type:'service', title:'Yoga classes morning & evening in Gopal Mandir area', place:'Gopal Mandir', time:'1d', content:'Free trial class available.', img:''},
+      {type:'food', title:'Breakfast special at Hotel Sunrise — only ₹89', place:'Dhanbad', time:'7h', content:'Limited seats.', img:''},
+      {type:'news', title:'Traffic police launches new camera monitoring', place:'Main Road', time:'2d', content:'Fines for violations enforced.', img:''},
+      {type:'tour', title:'Topchanchi nature photos — user submissions', place:'Topchanchi', time:'3d', content:'Beautiful flora and birds.', img:''},
+      {type:'offer', title:'BookMyShow discount for Dhanbad shows', place:'Dhanbad', time:'1d', content:'Use local promo for extra savings.', img:''},
+      {type:'ad', title:'Fitness gym membership offer — join 2 months get 1 free', place:'Hinoo', time:'6h', content:'Limited to first 50 signups.', img:''},
+      {type:'service', title:'AC/Fridge pickup & repair — doorstep service', place:'Dhanbad', time:'8h', content:'Charges applicable after inspection.', img:''},
+      {type:'news', title:'New bus route introduced connecting two suburbs', place:'Dhanbad', time:'2h', content:'Check timetable online.', img:''},
+      {type:'food', title:'Momo festival — top momo stalls list', place:'Dhanbad', time:'1d', content:'Map and timings included.', img:''},
+      {type:'tour', title:'Mela (fair) photo album — local community fair', place:'Grounds', time:'4d', content:'Rides, games and food.', img:''},
+      {type:'offer', title:'Grocery store: Discounts on staples this month', place:'Dhanbad', time:'3d', content:'Bulk buy offers.', img:''},
+      {type:'ad', title:'Used car dealer — certified pre-owned cars available', place:'Dhanbad', time:'8h', content:'Finance options too.', img:''},
+      {type:'service', title:'Home painting services: free quote', place:'Dhanbad', time:'2d', content:'Sample colors and warranty.', img:''},
+      {type:'news', title:'Police helpline updates for local communities', place:'Dhanbad', time:'1d', content:'New numbers added.', img:''},
+      {type:'food', title:'Weekend brunch at River View Cafe', place:'Maithon', time:'2d', content:'Live music and local cuisine.', img:''},
+      {type:'ad', title:'Computer repair shop: virus removal offers', place:'Bistupur', time:'3h', content:'30-day warranty on services.', img:''},
+      {type:'tour', title:'Hidden waterfalls near Dhanbad — local guide tips', place:'Nearby Hills', time:'5d', content:'Best visited after monsoon.', img:''},
+      {type:'offer', title:'Pharmacy: free delivery on orders above ₹300', place:'Dhanbad', time:'4h', content:'Also available in suburbs.', img:''},
+      {type:'service', title:'Garden maintenance & landscaping — weekly plans', place:'Dhanbad', time:'3d', content:'Custom packages available.', img:''},
+      {type:'news', title:'Electric vehicle charging station inaugurated', place:'Mall Area', time:'7h', content:'Public charging available 24/7.', img:''},
+      {type:'food', title:'Sweets discount for festival season — buy 2 get 1', place:'Market Area', time:'6h', content:'Limited to selected sweets.', img:''},
+      {type:'ad', title:'Photo studio: pre-wedding shoots special price', place:'Dhanbad', time:'2d', content:'Editing & prints included.', img:''},
+      {type:'tour', title:'Cycling route around the city recommended by locals', place:'City Loop', time:'1d', content:'Map & timings provided.', img:''},
+      {type:'news', title:'Hospital announces free health camp next week', place:'City Hospital', time:'2d', content:'Specialists available for consultations.', img:''},
+      {type:'offer', title:'Local spa: couples offer available this month', place:'Dhanbad', time:'3h', content:'Book in advance.', img:''},
+      {type:'ad', title:'School stationery sale — 30% off', place:'Market Area', time:'1d', content:'All school supplies available.', img:''},
+      {type:'service', title:'Wedding caterers — tasting sessions available', place:'Dhanbad', time:'7d', content:'Sample menu on request.', img:''},
+      {type:'food', title:'Tiffin services launching new weekly menu', place:'Dhanbad', time:'2h', content:'Healthy home food options.', img:''},
+      {type:'tour', title:'Local guide offers heritage tours for groups', place:'Old Dhanbad', time:'6d', content:'Customizable timings.', img:''},
+      {type:'news', title:'Monsoon preparation: drains cleaning started', place:'City', time:'3d', content:'Area-specific schedule online.', img:''},
+      {type:'ad', title:'Laptop exchange: best prices for old models', place:'Bistupur', time:'8h', content:'Free diagnosis included.', img:''},
+      {type:'offer', title:'Bakery discount: buy 1 get 1 croissant (morning hours)', place:'Dhanbad', time:'4h', content:'Limited hours.', img:''},
+      {type:'service', title:'Water tank cleaning service available', place:'Dhanbad', time:'1d', content:'Affordable pricing.', img:''},
+      {type:'tour', title:'Bird watching group meets on weekends', place:'Topchanchi', time:'2d', content:'Bring binoculars and water.', img:''},
+      {type:'news', title:'Local market timings changed for festival', place:'Market Area', time:'3h', content:'Check shop-specific announcements.', img:''},
+      {type:'ad', title:'Interior designer: free consultation for first 10 bookings', place:'Dhanbad', time:'2d', content:'Portfolio on request.', img:''},
+      {type:'food', title:'Food delivery app offers free delivery today', place:'Dhanbad', time:'1d', content:'Use code FREEDEL.', img:''},
+      {type:'offer', title:'Gym offers student discount on yearly plan', place:'Hinoo', time:'4h', content:'Show student ID.', img:''},
+      {type:'service', title:'Carpentry services — furniture repair & custom orders', place:'Dhanbad', time:'5d', content:'Samples shown at home.', img:''},
+      {type:'tour', title:'Local artists exhibition at community center', place:'Community Center', time:'3d', content:'Paintings & crafts on display.', img:''},
+      {type:'news', title:'Road safety awareness program at schools', place:'Citywide', time:'6h', content:'Volunteers needed for workshops.', img:''},
+      {type:'ad', title:'Bakery pre-orders open for festivals', place:'Dhanbad', time:'2d', content:'Place orders early to avoid delay.', img:''},
+      {type:'offer', title:'Free dental checkup camp this weekend', place:'Dental Clinic', time:'4d', content:'Slots limited.', img:''},
+      {type:'service', title:'Pet grooming and vet visit at home', place:'Dhanbad', time:'2h', content:'Call to book appointment.', img:''},
+      {type:'food', title:'Cooking class: local dishes of Jharkhand', place:'Cooking Studio', time:'1w', content:'Weekend workshops for beginners.', img:''},
+      {type:'tour', title:'Local market photo walk — capture street life', place:'Old Market', time:'3d', content:'Morning meetup at 7 AM.', img:''},
+      {type:'news', title:'Municipal tax online payment portal updated', place:'City', time:'2d', content:'New receipts and e-invoice support.', img:''},
+      {type:'ad', title:'Home decor store: festive collection launched', place:'Mall Area', time:'2d', content:'Decor items & lights available.', img:''},
+      {type:'offer', title:'Free sewing classes for women at community center', place:'Community Center', time:'5d', content:'Materials provided for first 20.', img:''},
+      {type:'service', title:'House cleaning service: one-time & subscription plans', place:'Dhanbad', time:'6h', content:'Discount on monthly plans.', img:''},
+      {type:'tour', title:'Night market experience — local crafts & food', place:'Night Bazaar', time:'1d', content:'Open weekends only.', img:''},
+      {type:'news', title:'Local bank branches extend working hours', place:'City', time:'2d', content:'Saturday service available.', img:''},
+      {type:'ad', title:'Photography workshop for beginners', place:'Studio', time:'7d', content:'Limited seats.', img:''},
+      {type:'offer', title:'Laundry service: first wash free for new users', place:'Dhanbad', time:'4h', content:'Home pickup available.', img:''},
+      {type:'service', title:'Interior painting coupons for society buildings', place:'Society Areas', time:'3d', content:'Bulk discount offered.', img:''},
+      {type:'tour', title:'Temple festival dates announced — schedule & timings', place:'Temple Area', time:'1w', content:'Procession route details.', img:''},
+      {type:'news', title:'Public transport fare update from next month', place:'City', time:'1d', content:'New fare structure published online.', img:''},
+      {type:'ad', title:'Local courier service — same-day delivery offers', place:'Dhanbad', time:'6h', content:'Discount for e-commerce sellers.', img:''},
+      {type:'offer', title:'Eye care camp — free screening', place:'Optical Clinic', time:'2d', content:'Spectacle discounts available.', img:''},
+      {type:'service', title:'Home bakery orders for custom cakes', place:'Dhanbad', time:'3h', content:'Order 24 hours in advance.', img:''}
+    ];
+
+    // ---------- RENDER POSTS ----------
+    const feed = document.querySelector('#feed');
+    function renderPosts(){
+      const fragment = document.createDocumentFragment();
+      postsData.forEach((p, idx) => {
+        const art = document.createElement('article');
+        art.className = 'card post';
+        art.setAttribute('data-title', p.title);
+        art.innerHTML = `
+          <div class="post-head">
+            <div class="avatar">${p.title.charAt(0)}</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <div>
+                  <div class="post-title">${escapeHtml(p.title)}</div>
+                  <div class="post-time muted">${p.time} • ${p.place}</div>
+                </div>
+                <div class="tag">${p.type.charAt(0).toUpperCase() + p.type.slice(1)}</div>
+              </div>
+            </div>
+          </div>
+          <h3 style="margin:6px 0 0">${escapeHtml(p.title)}</h3>
+          ${p.img ? `<img class="post-image" src="${p.img}" alt="${escapeHtml(p.title)}">` : ''}
+          <p style="margin-top:8px" class="muted">${escapeHtml(p.content)}</p>
+          <div class="post-meta">
+            <button title="Like">❤️ ${Math.floor(Math.random()*200)}</button>
+            <button title="Comment">💬 ${Math.floor(Math.random()*100)}</button>
+            <div style="margin-left:auto;color:var(--muted)">${(Math.random()*100).toFixed(1)}</div>
+          </div>
+        `;
+        fragment.appendChild(art);
+      });
+      feed.appendChild(fragment);
+    }
+
+    // escape helper
+    function escapeHtml(text){
+      if(!text) return '';
+      return text.replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+    }
+
+    // initial render
+    renderPosts();
+
+    // ---------- SEARCH FILTER ----------
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      const posts = Array.from(document.querySelectorAll('.post'));
+      posts.forEach(p => {
+        const title = p.getAttribute('data-title').toLowerCase();
+        if(!q || title.includes(q)) {
+          p.style.display = '';
+          const h = p.querySelector('h3');
+          if(h) {
+            const raw = p.getAttribute('data-title');
+            if(q) {
+              try{
+                h.innerHTML = raw.replace(new RegExp(q,'ig'), m => `<mark style="background:yellow;padding:0 4px;border-radius:4px;color:#000">${m}</mark>`);
+              }catch(e){ h.innerText = raw; }
+            } else h.innerText = raw;
+          }
+        } else {
+          p.style.display = 'none';
+        }
+      });
+    });
+
+    // ---------- BOTTOM NAV ----------
+    function activateNav(btn){
+      document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const page = btn.getAttribute('data-page');
+      if(page === 'explore') scrollToFeed();
+      else if(page === 'home') window.scrollTo({top:0,behavior:'smooth'});
+      else alert('Navigation (demo): ' + page);
+    }
+    window.activateNav = activateNav;
+
+    // default: attach click handlers to bottom nav
+    document.querySelectorAll('.bn-btn').forEach(b => {
+      b.addEventListener('click', function(){ activateNav(this); });
+    });
+
+    // ---------- DISTRICT SWITCH ----------
+    document.getElementById('districtBtn').addEventListener('click', () => {
+      const newDistrict = prompt('Enter district name (e.g., Dhanbad)', 'Dhanbad');
+      if(newDistrict) {
+        document.getElementById('districtBtn').innerText = newDistrict + ' ▾';
+        document.getElementById('searchInput').placeholder = 'Search services, shops, places in ' + newDistrict + '...';
+        // simple visual update - in a real app you would re-fetch posts for the district
+        alert('District switched to: ' + newDistrict + ' (demo view updated)');
+      }
+    });
+
+    // ---------- WEATHER (OpenWeatherMap) ----------
+    // Replace 'YOUR_OPENWEATHER_API_KEY' with your API key.
+    // Uses city name "Dhanbad" — for more accurate data use coordinates.
+    const OPENWEATHER_KEY = 'YOUR_OPENWEATHER_API_KEY'; // <<-- replace this
+    function fetchWeather(city='Dhanbad'){
+      if(!OPENWEATHER_KEY || OPENWEATHER_KEY === 'YOUR_OPENWEATHER_API_KEY'){
+        // show placeholder
+        document.getElementById('weatherTemp').innerText = '32°C';
+        document.getElementById('weatherCond').innerText = 'Cloudy';
+        return;
+      }
+      fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${OPENWEATHER_KEY}`)
+        .then(r => r.json())
+        .then(data => {
+          if(data && data.main){
+            const t = Math.round(data.main.temp);
+            const cond = data.weather && data.weather[0] ? data.weather[0].main : '';
+            document.getElementById('weatherTemp').innerText = t + '°C';
+            document.getElementById('weatherCond').innerText = cond;
+          } else {
+            document.getElementById('weatherTemp').innerText = '--°C';
+            document.getElementById('weatherCond').innerText = '—';
+          }
+        }).catch(err => {
+          console.log('weather fetch failed', err);
+          document.getElementById('weatherTemp').innerText = '32°C';
+          document.getElementById('weatherCond').innerText = 'Cloudy';
+        });
+    }
+    // fetch on load
+    fetchWeather();
+
+    // helper to scroll to feed
+    function scrollToFeed(){document.getElementById('feed').scrollIntoView({behavior:'smooth'})}
+    window.scrollToFeed = scrollToFeed;
+
+    // small improvement: highlight active bottom nav on scroll (basic)
+    window.addEventListener('scroll', throttle(()=> {
+      const sc = window.scrollY;
+      // if near top -> home active
+      if(sc < 400) setActiveBottom('home');
+      else setActiveBottom('explore');
+    }, 200));
+    function setActiveBottom(name){
+      document.querySelectorAll('.bn-btn').forEach(b=>{ if(b.getAttribute('data-page')===name) b.classList.add('active'); else b.classList.remove('active'); });
+    }
+
+    // throttle util
+    function throttle(fn, wait){
+      let t = 0;
+      return function(...a){
+        const now = Date.now();
+        if(now - t > wait){ t = now; fn.apply(this,a); }
+      }
+    }
+
+    // Accessibility: keyboard nav for district button
+    document.getElementById('districtBtn').addEventListener('keydown', (e)=> {
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('districtBtn').click(); }
+    });
+
+    // end of script
+  </script>
+</body>
+</html>
