@@ -4,6 +4,6 @@
       if (isLoggedIn === "true") {
         window.location.href = "home.html";
       } else {
-        window.location.href = "login.html";
+        window.location.href = "home.html";
       }
     }, 4000);
